@@ -190,6 +190,20 @@ runs:
         author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
         draft: false
 
+    - name: Add the release diff to the release pull request
+      if: steps.pull-request.outputs.pull-request-number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PR_NUMBER: ${{ steps.pull-request.outputs.pull-request-number }}
+        HEAD_SHA: ${{ steps.pull-request.outputs.pull-request-head-sha }}
+        LATEST_TAG: ${{ steps.state.outputs.latest-tag }}
+      run: |
+        set -euo pipefail
+        body=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json body --jq .body | grep -v '^Diff: ' || true)
+        diff_line="Diff: [$LATEST_TAG...${HEAD_SHA:0:7}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$LATEST_TAG...$HEAD_SHA)"
+        gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$(printf '%s\n\n%s\n' "$body" "$diff_line")"
+
     - name: Extract merged release notes
       if: steps.state.outputs.mode == 'publish'
       id: notes
