@@ -1,0 +1,4 @@
+paths:
+  .github/workflows/elixir-release.yml:
+    ignore:
+      - '^specifying action "\$/elixir-release" in invalid format because ref is missing\.'
