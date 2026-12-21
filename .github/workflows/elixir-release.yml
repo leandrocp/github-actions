@@ -43,7 +43,7 @@ jobs:
           token: ${{ secrets.release_token }}
 
       - name: Prepare or publish Elixir release
-        uses: leandrocp/github-actions/elixir-release@main
+        uses: $/elixir-release
         with:
           token: ${{ secrets.release_token }}
           working-directory: ${{ inputs.working-directory }}
