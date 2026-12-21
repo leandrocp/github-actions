@@ -53,6 +53,7 @@ configuration, and changelog helper used by `elixir-release.yml`.
 5. **Publishing Workflows**
    - `elixir-release.yml` requires an existing `vX.Y.Z` tag and a token that can create pull requests, tags, and releases
    - `elixir-release.yml` expects one `@version "x.y.z"` declaration and preserves existing changelog history
+   - `elixir-release.yml` ends the release pull request description with `Diff: [vPREV...SHA](compare URL)`, a compare link from the latest release tag to the release branch head, and rewrites it on every run
    - `hex-publish.yml` requires the `HEX_API_KEY` secret
    - `hex-publish.yml` uses `env-vars` (hyphenated) rather than `env_vars`
    - `hex-publish.yml` can install Rust and run a `pre-publish-command` before `publish-command`
