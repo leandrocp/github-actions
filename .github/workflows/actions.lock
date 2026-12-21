@@ -10,8 +10,8 @@ workflows:
         - 'erlef/setup-beam@v1.24.1'
     '.github/workflows/elixir-release.yml':
         - 'actions/checkout@v7.0.1'
-        - 'orhun/git-cliff-action@v4.9.1'
-        - 'peter-evans/create-pull-request@v8.1.4'
+        - 'orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
+        - 'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03'
     '.github/workflows/elixir-test.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -106,12 +106,17 @@ dependencies:
         commit: 'sha1-c94c7adadeb14af4bdbdd601f9a6e7f69638134c'
         owner_id: 7556340
         repo_id: 305650801
+    'orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff':
+        ref: 'v4.9.1'
+        commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
+        owner_id: 24392180
+        repo_id: 377964066
     'orhun/git-cliff-action@v4.9.1':
         ref: 'v4.9.1'
         commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
         owner_id: 24392180
         repo_id: 377964066
-    'peter-evans/create-pull-request@v8.1.4':
+    'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03':
         ref: 'v8.1.4'
         commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
