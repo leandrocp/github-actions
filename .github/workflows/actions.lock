@@ -107,22 +107,15 @@ dependencies:
         repo_id: 305650801
     'leandrocp/github-actions@main':
         ref: 'main'
-        commit: 'sha1-23de1f93e99237419e9dcc3c383b320b0d8da1cc'
+        commit: 'sha1-ca3fcf8b78c7cb83ec5fce6e6e99ab1cc0a83923'
         owner_id: 36407
         repo_id: 1077562973
         uses:
             - 'orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
-            - 'orhun/git-cliff-action@f50e11560dce63f7c33227798f90b924471a88b5'
-            - 'peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8'
-            - 'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1'
+            - 'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03'
     'orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff':
         ref: 'v4.9.1'
         commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
-        owner_id: 24392180
-        repo_id: 377964066
-    'orhun/git-cliff-action@f50e11560dce63f7c33227798f90b924471a88b5':
-        ref: 'v4.8.0'
-        commit: 'sha1-f50e11560dce63f7c33227798f90b924471a88b5'
         owner_id: 24392180
         repo_id: 377964066
     'orhun/git-cliff-action@v4.9.1':
@@ -130,14 +123,9 @@ dependencies:
         commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
         owner_id: 24392180
         repo_id: 377964066
-    'peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8':
-        ref: 'v8.1.2'
-        commit: 'sha1-15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8'
-        owner_id: 18365890
-        repo_id: 197176365
-    'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1':
-        ref: 'v8.1.1'
-        commit: 'sha1-5f6978faf089d4d20b00c7766989d076bb2fc7f1'
+    'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03':
+        ref: 'v8.1.4'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
     'philss/rustler-precompiled-action@v1.1.5':
