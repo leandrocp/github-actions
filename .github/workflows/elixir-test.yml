@@ -22,6 +22,10 @@ on:
         type: boolean
         default: false
         description: "Run tests with coverage enabled"
+      warnings-as-errors:
+        type: boolean
+        default: true
+        description: "Fail when compiling the project or loading the test suite emits a warning"
 
 env:
   MIX_ENV: test
@@ -80,10 +84,9 @@ jobs:
         mix deps.get
         mix deps.compile
 
-    - name: Run tests
-      if: ${{ !inputs.coverage }}
-      run: mix test
+    - name: Compile code
+      if: inputs.warnings-as-errors
+      run: mix compile --warnings-as-errors
 
-    - name: Run tests with coverage
-      if: ${{ inputs.coverage }}
-      run: mix test --cover
+    - name: Run tests
+      run: mix test ${{ inputs.coverage && '--cover' || '' }} ${{ inputs.warnings-as-errors && '--warnings-as-errors' || '' }}

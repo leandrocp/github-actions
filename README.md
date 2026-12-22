@@ -73,6 +73,19 @@ jobs:
 
 Coverage thresholds are configured by the project through `test_coverage` in `mix.exs`.
 
+The test workflow runs `mix compile --warnings-as-errors` and then
+`mix test --warnings-as-errors`, so a warning from compiling the project or a
+test file fails the job on every Elixir/OTP pair. Set
+`warnings-as-errors: false` to turn both off:
+
+```yaml
+jobs:
+  test:
+    uses: leandrocp/github-actions/.github/workflows/elixir-test.yml@main
+    with:
+      warnings-as-errors: false
+```
+
 The `deps` and `_build` cache key of the test and lint workflows holds the
 installed Elixir version and commit and the full OTP version, so a new build of
 `main-otp-29` or a new `1.20.x` patch starts from a fresh `_build`.

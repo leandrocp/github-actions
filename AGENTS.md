@@ -49,6 +49,7 @@ configuration, and changelog helper used by `elixir-release.yml`.
 
 4. **Coverage**: `elixir-test.yml` supports `coverage: true` to run `mix test --cover`
    - Coverage thresholds stay in each project's `mix.exs` via `test_coverage`
+   - `elixir-test.yml` runs `mix compile --warnings-as-errors` and `mix test --warnings-as-errors` unless `warnings-as-errors: false`
    - The test and lint `deps`/`_build` cache key uses the installed Elixir version and revision and the full OTP version, not the matrix strings, so `main-otp-29` rebuilds when Elixir main moves
 
 5. **Publishing Workflows**
