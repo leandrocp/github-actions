@@ -22,6 +22,10 @@ on:
         type: boolean
         default: false
         description: "Run tests with coverage enabled"
+      warnings-as-errors:
+        type: boolean
+        default: true
+        description: "Fail when compiling the project or loading the test suite emits a warning"
 
 env:
   MIX_ENV: test
@@ -50,6 +54,12 @@ jobs:
         elixir-version: ${{ matrix.elixir }}
         otp-version: ${{ matrix.otp }}
 
+    - name: Read Elixir and OTP builds
+      id: beam
+      run: |
+        build=$(elixir -e 'IO.write([System.version(), "-", System.build_info()[:revision], "-otp-", String.trim(File.read!(Path.join([:code.root_dir(), "releases", System.otp_release(), "OTP_VERSION"])))])')
+        echo "build=$build" >> "$GITHUB_OUTPUT"
+
     - name: Setup Rust
       if: inputs.rust-toolchain != ''
       uses: dtolnay/rust-toolchain@master
@@ -66,18 +76,17 @@ jobs:
         path: |
           ${{ inputs.working-directory }}/deps
           ${{ inputs.working-directory }}/_build
-        key: ${{ runner.os }}-${{ matrix.otp }}-${{ matrix.elixir }}-mix-${{ hashFiles(format('{0}/mix.lock', inputs.working-directory)) }}
-        restore-keys: ${{ runner.os }}-${{ matrix.otp }}-${{ matrix.elixir }}-mix-
+        key: ${{ runner.os }}-${{ steps.beam.outputs.build }}-mix-${{ hashFiles(format('{0}/mix.lock', inputs.working-directory)) }}
+        restore-keys: ${{ runner.os }}-${{ steps.beam.outputs.build }}-mix-
 
     - name: Install mix dependencies
       run: |
         mix deps.get
         mix deps.compile
 
-    - name: Run tests
-      if: ${{ !inputs.coverage }}
-      run: mix test
+    - name: Compile code
+      if: inputs.warnings-as-errors
+      run: mix compile --warnings-as-errors
 
-    - name: Run tests with coverage
-      if: ${{ inputs.coverage }}
-      run: mix test --cover
+    - name: Run tests
+      run: mix test ${{ inputs.coverage && '--cover' || '' }} ${{ inputs.warnings-as-errors && '--warnings-as-errors' || '' }}
