@@ -74,8 +74,9 @@ jobs:
 Coverage thresholds are configured by the project through `test_coverage` in `mix.exs`.
 
 The test workflow runs `mix compile --warnings-as-errors` before `mix test`, so
-a warning from compiling the project fails the job on every Elixir/OTP pair.
-Warnings in test files do not fail the job. Set `warnings-as-errors: false` to
+a warning from compiling the project fails the job on every Elixir/OTP pair,
+including modules in `elixirc_paths` for the test env, such as `test/support`.
+Warnings in test scripts, such as `*_test.exs` and `test_helper.exs`, do not. Set `warnings-as-errors: false` to
 skip the compile check:
 
 ```yaml
