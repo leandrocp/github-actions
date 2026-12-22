@@ -73,6 +73,10 @@ jobs:
 
 Coverage thresholds are configured by the project through `test_coverage` in `mix.exs`.
 
+The `deps` and `_build` cache key of the test and lint workflows holds the
+installed Elixir version and commit and the full OTP version, so a new build of
+`main-otp-29` or a new `1.20.x` patch starts from a fresh `_build`.
+
 Enable optional Credo checks and pass extra arguments when needed:
 
 ```yaml

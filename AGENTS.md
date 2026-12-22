@@ -49,6 +49,7 @@ configuration, and changelog helper used by `elixir-release.yml`.
 
 4. **Coverage**: `elixir-test.yml` supports `coverage: true` to run `mix test --cover`
    - Coverage thresholds stay in each project's `mix.exs` via `test_coverage`
+   - The test and lint `deps`/`_build` cache key uses the installed Elixir version and revision and the full OTP version, not the matrix strings, so `main-otp-29` rebuilds when Elixir main moves
 
 5. **Publishing Workflows**
    - `elixir-release.yml` requires an existing `vX.Y.Z` tag and a token that can create pull requests, tags, and releases
