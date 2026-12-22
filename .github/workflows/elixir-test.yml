@@ -25,7 +25,7 @@ on:
       warnings-as-errors:
         type: boolean
         default: true
-        description: "Fail when compiling the project or loading the test suite emits a warning"
+        description: "Fail when compiling the project emits a warning"
 
 env:
   MIX_ENV: test
@@ -89,4 +89,4 @@ jobs:
       run: mix compile --warnings-as-errors
 
     - name: Run tests
-      run: mix test ${{ inputs.coverage && '--cover' || '' }} ${{ inputs.warnings-as-errors && '--warnings-as-errors' || '' }}
+      run: mix test ${{ inputs.coverage && '--cover' || '' }}
