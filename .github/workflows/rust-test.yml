@@ -63,7 +63,11 @@ jobs:
     - name: Find Cargo workspace
       id: workspace
       shell: bash
-      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
 
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
@@ -103,7 +107,11 @@ jobs:
     - name: Find Cargo workspace
       id: workspace
       shell: bash
-      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
 
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
@@ -141,7 +149,11 @@ jobs:
     - name: Find Cargo workspace
       id: workspace
       shell: bash
-      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
 
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
