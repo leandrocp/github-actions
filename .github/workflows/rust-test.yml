@@ -59,10 +59,21 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
@@ -92,10 +103,21 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
@@ -123,10 +145,21 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      env:
+        MANIFEST_PATH: ${{ inputs.manifest-path }}
+      run: |
+        manifest=$(cargo locate-project --workspace --message-format plain --manifest-path "$MANIFEST_PATH")
+        echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
