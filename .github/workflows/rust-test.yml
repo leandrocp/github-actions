@@ -59,10 +59,17 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
@@ -92,10 +99,17 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
@@ -123,10 +137,17 @@ jobs:
       with:
         tool: cargo-nextest
 
+    # The target directory is in the workspace root, which may not be the repository root.
+    - name: Find Cargo workspace
+      id: workspace
+      shell: bash
+      run: echo "manifest=$(cargo locate-project --workspace --message-format plain --manifest-path ${{ inputs.manifest-path }})" >> "$GITHUB_OUTPUT"
+
     - name: Cache Rust
       uses: Swatinem/rust-cache@v2.9.3
       with:
         key: ${{ inputs.manifest-path }}
+        workspaces: ${{ steps.workspace.outputs.manifest }}/..
 
     - name: Run tests
       run: cargo nextest run --all-features --manifest-path ${{ inputs.manifest-path }} ${{ inputs.test-args }}
