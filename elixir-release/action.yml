@@ -17,6 +17,9 @@ inputs:
   release-branch:
     description: Persistent branch used for the release pull request
     default: "release/elixir"
+  draft:
+    description: Create the GitHub Release as a draft, for the workflow the tag triggers to publish
+    default: "false"
 
 outputs:
   mode:
@@ -228,16 +231,14 @@ runs:
         GH_TOKEN: ${{ inputs.token }}
         CURRENT_VERSION: ${{ steps.state.outputs.current-version }}
         NOTES_FILE: ${{ steps.notes.outputs.path }}
+        DRAFT: ${{ inputs.draft }}
       run: |
         set -euo pipefail
         tag="v$CURRENT_VERSION"
 
         if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
           echo "GitHub Release $tag already exists"
-          exit 0
-        fi
-
-        if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+        elif git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
           gh release create "$tag" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
@@ -247,8 +248,17 @@ runs:
           gh release create "$tag" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
+            --draft="$DRAFT" \
             --title "$tag" \
             --notes-file "$NOTES_FILE"
+        fi
+
+        # GitHub creates a draft's tag only when the draft is published.
+        if [[ "$DRAFT" == "true" ]] && ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+            --silent \
+            -f ref="refs/tags/$tag" \
+            -f sha="$GITHUB_SHA"
         fi
 
     - name: Report result
