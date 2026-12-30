@@ -19,6 +19,10 @@ on:
         type: string
         default: "release/elixir"
         description: "Persistent branch used for the release pull request"
+      draft:
+        type: boolean
+        default: false
+        description: "Create the GitHub Release as a draft, for the workflow the tag triggers to publish"
     secrets:
       release_token:
         required: true
@@ -50,3 +54,4 @@ jobs:
           version-file: ${{ inputs.version-file }}
           changelog-file: ${{ inputs.changelog-file }}
           release-branch: ${{ inputs.release-branch }}
+          draft: ${{ inputs.draft }}

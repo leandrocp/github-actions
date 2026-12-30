@@ -199,6 +199,12 @@ jobs:
       release_token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 ```
 
+Set `draft: true` when the workflow triggered by the tag attaches files to the
+release. The release then stays a draft, and the previous one stays Latest, until
+that workflow uploads the files and publishes it, as
+`softprops/action-gh-release` does by default. Without such a workflow, the
+release stays a draft.
+
 ## Usage: Rust
 
 Basic usage with default settings:
