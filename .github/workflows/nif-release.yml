@@ -107,16 +107,23 @@ jobs:
       # initial-exec errno. That marks the NIF STATIC_TLS, and dlopen then fails with
       # "cannot allocate memory in static TLS block" once another such library is loaded.
       # Zig 0.12+ forwards those calls to libc instead, so the pre-build swaps zig.
+      # Zig asks CI to download from its community mirrors: ziglang.org has served this
+      # tarball at 55 KB/s, which added 17 minutes to a build. A mirror that stays under
+      # 1 MB/s for 20 seconds is dropped for the next, and ziglang.org is the last resort.
       - name: Maybe link against an older glibc
         shell: bash
         env:
-          ZIG_URL: https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz
+          ZIG_MIRRORS: https://pkg.hexops.org/zig https://pkg.earth/zig https://zig.linus.dev/zig
+          ZIG_VERSION: 0.16.0
           ZIG_SHA256: 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
         run: |
+          tarball="zig-x86_64-linux-$ZIG_VERSION.tar.xz"
+          verify="echo '$ZIG_SHA256  /zig.tar.xz' | sha256sum -c"
+          download="(for mirror in $ZIG_MIRRORS; do curl -fsSL --connect-timeout 10 --speed-limit 1000000 --speed-time 20 \$mirror/$tarball?source=leandrocp-github-actions -o /zig.tar.xz && $verify && exit 0; done; curl --retry 3 -fsSL https://ziglang.org/download/$ZIG_VERSION/$tarball -o /zig.tar.xz && $verify)"
           {
             echo "CROSS_BUILD_ZIG=true"
             echo "CROSS_BUILD_ZIG_VERSION=${{ matrix.job.glibc }}"
-            echo "CROSS_BUILD_PRE_BUILD=apt-get update && apt-get install --assume-yes --no-install-recommends xz-utils && curl --retry 3 -fsSL $ZIG_URL -o /zig.tar.xz && echo '$ZIG_SHA256  /zig.tar.xz' | sha256sum -c && rm -rf /opt/zig && mkdir /opt/zig && tar -xJf /zig.tar.xz --strip-components=1 -C /opt/zig && rm /zig.tar.xz && zig version"
+            echo "CROSS_BUILD_PRE_BUILD=apt-get update && apt-get install --assume-yes --no-install-recommends xz-utils && $download && rm -rf /opt/zig && mkdir /opt/zig && tar -xJf /zig.tar.xz --strip-components=1 -C /opt/zig && rm /zig.tar.xz && zig version"
           } >> "$GITHUB_ENV"
         if: ${{ matrix.job.glibc }}
 
