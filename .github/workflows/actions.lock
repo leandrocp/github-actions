@@ -11,7 +11,7 @@ workflows:
     '.github/workflows/elixir-release.yml':
         - 'actions/checkout@v7.0.1'
         - 'orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
-        - 'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03'
+        - 'peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77'
     '.github/workflows/elixir-test.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -116,9 +116,9 @@ dependencies:
         commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'
         owner_id: 24392180
         repo_id: 377964066
-    'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03':
-        ref: 'v8.1.4'
-        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
+    'peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77':
+        ref: 'v8.1.5'
+        commit: 'sha1-e5b5aa8e18f676760a46ca8f5678522165749f77'
         owner_id: 18365890
         repo_id: 197176365
     'philss/rustler-precompiled-action@v1.1.5':
